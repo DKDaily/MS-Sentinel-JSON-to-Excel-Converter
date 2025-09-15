@@ -1,0 +1,262 @@
+/* CSS Variables for colors */
+:root {
+    /* Dark Mode Defaults (applied via body.dark-mode) */
+    --bg-color: #282c34; /* Dark Blue */
+    --text-color: #f8f8f2; /* Light text */
+    --secondary-bg-color: #3a404b; /* Slightly lighter dark blue for cards/sections */
+    --border-color: #4a4f59; /* Border for inputs/tables */
+    --accent-color: #1e88e5; /* Strong blue for buttons/titles */
+    --hover-color: #1565c0; /* Darker blue for hover */
+    --table-header-bg: #323842; /* Darker background for table headers */
+    --dropzone-bg: #3a404b; /* Darker bg for dropzone */
+    --dropzone-border: #1e88e5; /* Accent border for dragover */
+    --message-color: #ef476f; /* Error message color */
+}
+
+/* Light Mode Variables */
+body.light-mode {
+    --bg-color: #f4f4f9; /* Light grey */
+    --text-color: #333; /* Dark text */
+    --secondary-bg-color: #fff; /* White for cards/sections */
+    --border-color: #ddd; /* Light border for inputs/tables */
+    --accent-color: #1e88e5; /* Strong blue for buttons/titles */
+    --hover-color: #1565c0; /* Darker blue for hover */
+    --table-header-bg: #e0e0e0; /* Light background for table headers */
+    --dropzone-bg: #fff; /* White bg for dropzone */
+    --dropzone-border: #1e88e5; /* Accent border for dragover */
+    --message-color: #d32f2f; /* Error message color */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    background-color: var(--secondary-bg-color);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--accent-color);
+    margin: 0;
+}
+
+h2 {
+    color: var(--text-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    transition: border-color 0.3s ease;
+}
+
+.main-content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.input-section, .output-section {
+    flex: 1;
+    min-width: 300px;
+}
+
+#dropZone {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 50px; /* Changed from 20px to 50px */
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    background-color: var(--dropzone-bg);
+}
+
+#dropZone.dragover {
+    background-color: var(--secondary-bg-color);
+    border-color: var(--dropzone-border);
+}
+
+#dropZone p {
+    color: var(--text-color);
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+#fileNameDisplay {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+#jsonFile {
+    display: block;
+    margin: 10px auto;
+    color: var(--text-color);
+    background-color: var(--secondary-bg-color);
+    border: 1px solid var(--border-color);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+button {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+button:hover {
+    background-color: var(--hover-color);
+}
+
+.output-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.output-controls button {
+    flex: 1;
+    margin-top: 0;
+    padding: 10px 15px;
+}
+
+#outputTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    table-layout: fixed;
+}
+
+#outputTable th, #outputTable td {
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-color);
+    transition: border-color 0.3s ease;
+}
+
+#outputTable th {
+    background-color: var(--table-header-bg);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#message {
+    margin-top: 15px;
+    font-weight: bold;
+    color: var(--message-color);
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    .header-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* --- New Toggle Switch Styles --- */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 60px;
+    height: 34px;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+/* Hide default HTML checkbox */
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--accent-color);
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}

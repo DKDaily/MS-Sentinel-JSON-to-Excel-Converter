@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Log Parser</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode"> 
+    <div class="container">
+        <div class="header-controls">
+            <h1>JSON Log Parser</h1>
+            <div class="theme-switch-wrapper">
+                <label class="theme-switch" for="themeToggle">
+                    <input type="checkbox" id="themeToggle" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Upload JSON Log/Data</h2>
+                <div id="dropZone" ondragover="handleDragOver(event)" ondrop="handleDrop(event)">
+                    <p>Drag and drop JSON file(s) here, or</p>
+                    <input type="file" id="jsonFile" accept=".json" multiple>
+                    <span id="fileNameDisplay">No file chosen</span> 
+                </div>
+                <button onclick="handleFileUpload()">Parse JSON</button>
+            </div>
+            <div class="output-section">
+                <h2>Extracted Data</h2>
+                <div class="output-controls">
+                    <button onclick="copyToClipboard()">Copy to Clipboard</button>
+                    <button onclick="downloadCSV()">Download as CSV</button>
+                </div>
+                <table id="outputTable">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Display Name</th>
+                            <th>Severity</th>
+                            <th>Enabled</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+                <p id="message"></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
